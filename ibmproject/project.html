@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Explorer</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" style="height: 150px;">
+    <div class="container">
+      <a class="navbar-brand fs-2"  style="font-size: 4rem;" href="#">Travel Explorer</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto" >
+          <li class="nav-item"><a class="nav-link" href="#home" style="color: white;">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destinations" style="color: white;">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about" style="color: white;">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html" style="color: white;">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html" style="color: white;">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero d-flex align-items-center text-center text-white">
+    <div class="container">
+      <h1 class="display-4">Discover Your Next Adventure</h1>
+      <p class="lead">Explore destinations, view photos, and plan with ease</p>
+      <a href="#destinations" class="btn btn-primary btn-lg mt-3">Explore Now</a>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section id="destinations" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Popular Destinations</h2>
+
+      <!-- Search bar -->
+      <div class="mb-4 text-center">
+        <input type="text" id="searchBar" class="form-control w-50 mx-auto" placeholder="Search destinations...">
+      </div>
+
+      <div class="row g-4" id="destinationList">
+        <!-- Card 1 -->
+        <div class="col-md-4 destination">
+          <div class="card h-100">
+            <img src="images/parismig.jpg" class="card-img-top" alt="Paris">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Paris</h5>
+              <p class="card-text">The city of lights, famous for the Eiffel Tower and art museums.</p>
+              <a href="paris.html" style="text-align: center;">About Paris</a>
+              <p class="weather">
+                <img class="weather-icon" src="" alt="Weather" style="width:24px; vertical-align:middle; margin-right:5px;">
+                <span class="weather-text">Loading...</span>
+              </p>
+
+              <button class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#planModal" data-destination="Paris">Plan Your Trip</button>
+            </div>
+          </div>
+        </div>
+      
+        <!-- Card 2 -->
+    
+        <div class="col-md-4 destination">
+          <div class="card h-100">
+            <img src="images/goa.avif" class="card-img-top" alt="Goa">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Goa</h5>
+              <p class="card-text">Popular for beaches, nightlife, and Portuguese heritage.</p>
+              <a href="goa.html" style="text-align: center;">About Goa </a>
+              <p class="weather">
+                <img class="weather-icon" src="" alt="Weather" style="width:24px; vertical-align:middle; margin-right:5px;">
+                <span class="weather-text">Loading...</span>
+              </p>
+
+              <button class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#planModal" data-destination="Goa">Plan Your Trip</button>
+            </div>
+          </div>
+        </div>
+      
+        <!-- Card 3 -->
+        <div class="col-md-4 destination>
+          <div class="card h-100">
+            <img src="images/dubai.jpg" class="card-img-top" alt="Dubai">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Dubai</h5>
+              <p class="card-text">Modern city with Burj Khalifa, shopping malls, and desert safaris.</p>
+              <a href="dubai.html" style="text-align: center;">About Dubai </a>
+              <p class="weather">
+                <img class="weather-icon" src="" alt="Weather" style="width:24px; vertical-align:middle; margin-right:5px;">
+                <span class="weather-text">Loading...</span>
+              </p>
+
+
+              <button class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#planModal" data-destination="Dubai">Plan Your Trip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+ x
+  </section>
+
+  
+
+  <!-- About -->
+  <section id="about" class="py-5 text-center">
+    <div class="container">
+      <h2>About Travel Explorer</h2>
+      <p class="lead">Our mission is to simplify trip planning by providing a clean interface to explore destinations, view photos, and check weather information.</p>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer id="contact" class="bg-dark text-white py-4 text-center">
+    <p>© 2025 Travel Explorer | Designed with Bootstrap</p>
+  </footer>
+
+  <!-- Plan Modal -->
+  <div class="modal fade" id="planModal" tabindex="-1" aria-labelledby="planModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="planModalLabel">Plan Your Trip</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modalDestination">Destination Info</p>
+          <form>
+            <div class="mb-3">
+              <label for="startDate" class="form-label">Start Date</label>
+              <input type="date" class="form-control" id="startDate">
+            </div>
+            <div class="mb-3">
+              <label for="endDate" class="form-label">End Date</label>
+              <input type="date" class="form-control" id="endDate">
+            </div>
+            <div class="mb-3">
+              <label for="activities" class="form-label">Activities</label>
+              <textarea class="form-control" id="activities" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Plan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="project.js"></script>
+</body>
+</html>
